@@ -1,0 +1,50 @@
+@layer base,layout,comp;
+@layer base{
+:root{--bg:#EFE8DB;--ink:#1E1712;--mute:#65584A;--line:#CDC1AD;--acc:#2340C9;--on:#fff;--sp:8px;color-scheme:light}
+:root[data-theme=dark]{--bg:#17120E;--ink:#F1EADD;--mute:#A89C8A;--line:#3A322A;--acc:#8EA2FF;--on:#10142e;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17120E;--ink:#F1EADD;--mute:#A89C8A;--line:#3A322A;--acc:#8EA2FF;--on:#10142e;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100dvh;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+small{display:block;font-size:.8125rem;color:var(--mute);font-weight:400}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+}
+@layer layout{
+.hero{max-width:34rem;margin-inline:auto}
+.portrait{aspect-ratio:728/910;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.lockup{margin-top:-5.5rem;padding:0 clamp(20px,6vw,32px);position:relative}
+h1{line-height:.95}
+.ar{display:block;font:700 clamp(4.5rem,24vw,7.5rem)/1.1 Amiri,serif;letter-spacing:-.01em}
+.en{display:block;font:italic 400 clamp(1.5rem,7vw,2.25rem)/1.2 "Instrument Serif",serif;color:var(--mute);margin-top:-.25rem;padding-inline-start:.4rem}
+.tag{margin-top:1.25rem;font-weight:500;max-width:26ch}
+.dock{max-width:34rem;margin:2.5rem auto 0;padding:0 clamp(20px,6vw,32px)}
+h2{font-size:1rem;font-weight:500;color:var(--mute);margin-bottom:.5rem}
+h2 span{display:inline;margin-inline-start:.5rem}
+ul{list-style:none;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line);display:flex;align-items:center}
+footer{max-width:34rem;margin:3rem auto 0;padding:0 clamp(20px,6vw,32px) 2.5rem;color:var(--mute);font-size:.875rem}
+footer span{display:inline;margin-inline-start:.5rem}
+@media(min-width:56rem){
+main{display:grid;grid-template-columns:minmax(0,28rem) minmax(0,26rem);gap:5vw;justify-content:center;align-items:center;min-height:100dvh;padding:4rem 2rem}
+.hero,.dock{max-width:none;margin:0}.hero{grid-column:1}.dock{grid-column:2;padding:0}
+.lockup{margin-top:-6rem}footer{text-align:center;max-width:none}
+}
+}
+@layer comp{
+.cta{display:flex;align-items:center;gap:14px;margin-top:1.5rem;min-height:56px;padding:12px 20px;background:var(--acc);color:var(--on);border-radius:4px;text-decoration:none;font-weight:500;transition:transform .15s}
+.cta small{color:inherit;opacity:.8}.cta:active{transform:scale(.98)}
+li a{flex:1;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "i h";column-gap:16px;align-items:center;padding:16px 0;min-height:64px;color:inherit;text-decoration:none}
+li a svg{grid-area:i;color:var(--acc)}li a b{grid-area:b;font-weight:500}li a i{grid-area:h;font-style:normal;color:var(--mute);text-align:start}
+li a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--acc)}
+.phone button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;position:relative}
+.phone button svg{position:absolute;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.phone .b{opacity:0;transform:scale(.4);color:var(--acc)}.phone button.done .a{opacity:0;transform:scale(.4)}.phone button.done .b{opacity:1;transform:none}
+.tools{display:flex;gap:12px;margin-top:1.5rem;flex-wrap:wrap}
+.tools button{min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:4px;text-align:start}
+.tools button:hover{border-color:var(--acc)}.tools #theme{width:48px;padding:0;display:grid;place-items:center;margin-inline-start:auto}
+#toast{position:fixed;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom));margin-inline:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:4px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+}
